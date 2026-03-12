@@ -1,3 +1,4 @@
+from django.urls import reverse_lazy
 from django.views.generic import TemplateView
 from django.views.generic.edit import CreateView
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -9,10 +10,10 @@ class HomePageView(LoginRequiredMixin, CreateView):
     model = Contrat
     form_class = ContratForm
     template_name = "pages/home.html"
-    success_url = "pages/about.html"
+    success_url = reverse_lazy("about")
 
     def form_valid(self, form):
-        form.instance.created_by = self.request.user
+        form.instance.assureur = self.request.user
         return super().form_valid(form)
 
 
